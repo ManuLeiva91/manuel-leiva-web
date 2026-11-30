@@ -256,9 +256,11 @@ window.CONTENIDO = {
       quien: "manuel"
     },
     {
-      titulo: "Semana Global del Emprendimiento", lugar: "Mendoza", tipo: "Conferencia",
+      titulo: "Semana Global del Emprendimiento", lugar: "Mendoza", tipo: "Panel",
       fecha: "2026-11-26", fechaTexto: "26 de noviembre de 2026",
       ciudad: "Mendoza", region: "Mendoza", pais: "AR",
+      tema: "Panel «Herramientas para escalar» · Ministerio de Producción · Con referentes de emprendimiento de la Nación, Mendoza y Chile",
+      foto: "img/eventos/mendoza-semana-emprendimiento.jpg", alt: "Manuel Leiva habla con micrófono en el panel «Herramientas para escalar» de la Semana Global del Emprendimiento en Mendoza", posicion: "50% 30%",
       quien: "manuel"
     },
     {
