@@ -267,6 +267,8 @@ window.CONTENIDO = {
       titulo: "Foro de la Comunidad Informática", lugar: "Capital Federal", tipo: "Foro",
       fecha: "2026-11-28", fechaTexto: "28 de noviembre de 2026",
       ciudad: "Buenos Aires", region: "Ciudad Autónoma de Buenos Aires", pais: "AR",
+      tema: "FOCO, el primer foro de la comunidad informática · Asociación Gremial de Computación y Trabajadores Informáticos · Reconocimiento a FACTTIC por su aporte",
+      foto: "img/eventos/foco-comunidad-informatica.jpg", alt: "Manuel Leiva con integrantes de la comunidad informática y el diploma de reconocimiento a FACTTIC en el FOCO, en Buenos Aires", posicion: "50% 25%",
       quien: "manuel"
     },
     {
