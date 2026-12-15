@@ -98,6 +98,14 @@ window.CONTENIDO = {
      fecha: "AAAA-MM-DD" o "AAAA-MM" (para ordenar y para buscadores). fechaTexto: cómo se muestra. */
   blog: [
     {
+      tipo: "externa", categoria: "nota", etiqueta: "Nota",
+      titulo: "Expertos destacan los avances del cooperativismo en El Salvador",
+      resumen: "Diario El Salvador recoge las voces de España, Argentina y República Dominicana en el Congreso Internacional Cooperativas del Futuro. Manuel habla del relevo generacional y de jóvenes que son dueños desde el inicio.",
+      medio: "Diario El Salvador", fecha: "2026-12-11", fechaTexto: "11 de diciembre de 2026",
+      foto: "img/eventos/diario-el-salvador-nota.jpg", alt: "Manuel Leiva junto a Ramón Díaz, de República Dominicana, y Ander Etxeberria, del Grupo Mondragón, con el volcán de San Salvador de fondo", posicion: "50% 35%",
+      url: "https://diarioelsalvador.com/dedinero/expertos-destacan-los-avances-del-cooperativismo-en-el-salvador/886197"
+    },
+    {
       tipo: "externa", categoria: "nota", etiqueta: "Entrevista",
       titulo: "«Cooperar es mejor que competir», la premisa de Manuel Leiva para construir soberanía desde el cooperativismo",
       resumen: "Entrevista en Revista Vértices: soberanía tecnológica, una inteligencia artificial argentina, el valor que queda en el territorio y el balance de tres años al frente de FACTTIC.",
@@ -272,9 +280,13 @@ window.CONTENIDO = {
       quien: "manuel"
     },
     {
-      titulo: "El Salvador", lugar: "El Salvador", tipo: "Conferencia",
+      titulo: "Congreso Internacional Cooperativas del Futuro", lugar: "San Salvador, El Salvador", tipo: "Conferencia",
       fecha: "2026-12-07", fechaFin: "2026-12-08", fechaTexto: "7 y 8 de diciembre de 2026",
-      quien: "manuel" /* sin ciudad: no genera dato estructurado de Google hasta que se cargue */
+      ciudad: "San Salvador", region: "San Salvador", pais: "SV",
+      tema: "Taller «Comprar o construir: cómo contrata tecnología una cooperativa sin quedar cautiva del proveedor» (7/12) · Cápsula cooperativa «Cooperativas de jóvenes, no para jóvenes» en la plenaria (8/12)",
+      foto: "img/eventos/el-salvador-cooperativas-futuro.jpg", alt: "A la izquierda, Manuel Leiva da la charla «Cooperativas de jóvenes, no para jóvenes»; a la derecha, foto grupal con participantes del Congreso Internacional Cooperativas del Futuro, en San Salvador",
+      url: "https://diarioelsalvador.com/dedinero/expertos-destacan-los-avances-del-cooperativismo-en-el-salvador/886197",
+      quien: "manuel"
     },
     {
       titulo: "4ª Jornada de Cooperativismo y Mutualismo Escolar", lugar: "Villa Regina, Río Negro", tipo: "Jornada",
@@ -366,6 +378,11 @@ window.CONTENIDO = {
   /* ---------- Lo último: notas, videos y placas ----------
      tipo: "nota" | "video" | "placa". Las placas no llevan foto: llevan colores y titular. */
   contenidos: [
+    {
+      tipo: "nota", etiqueta: "Nota · Cooperativismo",
+      foto: "img/eventos/diario-el-salvador-nota.jpg", alt: "Manuel Leiva junto a Ramón Díaz, de República Dominicana, y Ander Etxeberria, del Grupo Mondragón, con el volcán de San Salvador de fondo", posicion: "50% 35%",
+      titulo: "Expertos destacan los avances del cooperativismo en El Salvador", detalle: "Diario El Salvador · 11 de diciembre de 2026", url: "https://diarioelsalvador.com/dedinero/expertos-destacan-los-avances-del-cooperativismo-en-el-salvador/886197"
+    },
     {
       tipo: "nota", etiqueta: "Entrevista · Soberanía tecnológica",
       foto: "img/eventos/taburete.jpg", alt: "Manuel Leiva habla con micrófono sentado en un taburete sobre un escenario", posicion: "50% 4%",
