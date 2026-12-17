@@ -38,8 +38,8 @@ window.CONTENIDO = {
   videos: [
     { id: "LvAcQPlVugo", titulo: "“Los MEJORES programadores son ARGENTINOS”: Leiva y las cooperativas tecnológicas", medio: "La Capital Más · In Situ",
       descripcion: "Las cooperativas pueden ayudar a que la Argentina sea una potencia tecnológica si se prioriza la soberanía tecnológica y el desarrollo local. Pueden competir con empresas extranjeras en eficiencia y rapidez; el principal obstáculo, plantea Manuel, es la falta de planificación nacional y de decisión política." },
-    { id: "0E_oqoJ6Ey8", inicio: 6331, titulo: "El Día Está Después: Manuel Leiva", medio: "Radio UNR 103.3",
-      descripcion: "Entrevista a Manuel Leiva en «El Día Está Después», el programa de Radio UNR, del 19 de noviembre de 2026. El video arranca en el minuto 1:45:31." },
+    { id: "WUxBii42zKA", titulo: "«Se puede hacer tecnología de vanguardia desde Rosario»", medio: "CORTA Rosario",
+      descripcion: "Qué lugar ocupa Rosario en el mercado tecnológico, cómo cambió el trabajo de los programadores con la inteligencia artificial y por qué el 80% de las pymes argentinas todavía no usa IA. 16 de diciembre de 2026." },
     { id: "MYQBeq79xXs", titulo: "Premiación y cierre del Coopathon Universitario", medio: "Fundación Grupo Sancor Seguros",
       descripcion: "Streaming de cierre del Coopathon Universitario, la convocatoria nacional que conecta a estudiantes universitarios con desafíos reales de cooperativas y mutuales argentinas. 12 de noviembre de 2026." },
     { id: "OAIZ7xSTdqw", titulo: "Premiación y cierre del Coopathon Educativo", medio: "Fundación Grupo Sancor Seguros",
@@ -98,6 +98,14 @@ window.CONTENIDO = {
            "externa"  → nota publicada en otro medio (url: link a la nota; medio: nombre del diario)
      fecha: "AAAA-MM-DD" o "AAAA-MM" (para ordenar y para buscadores). fechaTexto: cómo se muestra. */
   blog: [
+    {
+      tipo: "externa", categoria: "nota", etiqueta: "Entrevista",
+      titulo: "Manuel Leiva: «Se puede hacer tecnología de vanguardia desde Rosario»",
+      resumen: "Entrevista en CORTA Rosario: el 60% de las empresas de la Región Centro ya explora la inteligencia artificial, pero solo el 9% la incorporó. La oportunidad de aplicar IA y automatización a la industria argentina para generar trabajo.",
+      medio: "CORTA Rosario", fecha: "2026-12-17", fechaTexto: "17 de diciembre de 2026",
+      foto: "img/eventos/corta-rosario-nota.jpg", alt: "Manuel Leiva sentado a una mesa en un jardín, durante la entrevista con CORTA Rosario", posicion: "35% 30%",
+      url: "https://rosario.corta.com/rosario/manuel-leiva-se-puede-hacer-tecnologia-vanguardia-rosario-n28310"
+    },
     {
       tipo: "externa", categoria: "nota", etiqueta: "Nota",
       titulo: "Expertos destacan los avances del cooperativismo en El Salvador",
@@ -379,6 +387,11 @@ window.CONTENIDO = {
   /* ---------- Lo último: notas, videos y placas ----------
      tipo: "nota" | "video" | "placa". Las placas no llevan foto: llevan colores y titular. */
   contenidos: [
+    {
+      tipo: "nota", etiqueta: "Entrevista · Tecnología e IA",
+      foto: "img/eventos/corta-rosario-nota.jpg", alt: "Manuel Leiva sentado a una mesa en un jardín, durante la entrevista con CORTA Rosario", posicion: "35% 30%",
+      titulo: "«Se puede hacer tecnología de vanguardia desde Rosario»", detalle: "CORTA Rosario · 17 de diciembre de 2026", url: "https://rosario.corta.com/rosario/manuel-leiva-se-puede-hacer-tecnologia-vanguardia-rosario-n28310"
+    },
     {
       tipo: "nota", etiqueta: "Nota · Cooperativismo",
       foto: "img/eventos/diario-el-salvador-nota.jpg", alt: "Manuel Leiva junto a Ramón Díaz, de República Dominicana, y Ander Etxeberria, del Grupo Mondragón, con el volcán de San Salvador de fondo", posicion: "50% 35%",
