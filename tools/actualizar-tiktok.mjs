@@ -10,6 +10,12 @@ import sharp from 'sharp';
 
 const USUARIO = 'manuleiva91';
 const MAX = 8;
+/* Videos que siempre tienen que estar aunque TikTok no los muestre desde los servidores de GitHub
+   (EE.UU.: algunos videos están restringidos allá, por ejemplo por la música). Se ordenan por fecha
+   con el resto y salen solos cuando quedan más viejos que los 8 últimos. Su portada tiene que estar en img/tiktok/. */
+const FIJOS = [
+  { id: "7717316141919653138", desc: "Gracias El Salvador por hacernos parte de la construcción del cooperativismo" }
+];
 const RAIZ = process.env.WEB_RAIZ || path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const DIR_FOTOS = path.join(RAIZ, 'img', 'tiktok');
 const SALIDA = path.join(RAIZ, 'js', 'tiktok-auto.js');
@@ -50,7 +56,11 @@ try {
 } catch (e) { salir('formato inesperado (' + e.message + ')'); }
 if (!lista || !lista.length) salir('no se encontraron videos');
 
-const videos = lista.filter(v => v && /^\d{15,25}$/.test(String(v.id)) && !v.privateItem).slice(0, MAX);
+const publicos = lista.filter(v => v && /^\d{15,25}$/.test(String(v.id)) && !v.privateItem);
+for (const f of FIJOS) if (!publicos.some(v => String(v.id) === f.id)) publicos.push(f);
+/* El ID de TikTok crece con la fecha: el más grande es el más nuevo */
+publicos.sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : BigInt(b.id) < BigInt(a.id) ? -1 : 0));
+const videos = publicos.slice(0, MAX);
 fs.mkdirSync(DIR_FOTOS, { recursive: true });
 
 const salida = [];
