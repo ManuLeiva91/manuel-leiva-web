@@ -4,6 +4,19 @@
 (function () {
   'use strict';
 
+  /* Estadísticas de visitas con Metricool (el hash es público, no es una clave).
+     Solo mide en manuleiva.com: las pruebas en localhost no cuentan. */
+  (function () {
+    if (!/(^|\.)manuleiva\.com$/.test(location.hostname)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://tracker.metricool.com/resources/be.js';
+    s.onload = function () {
+      if (window.beTracker) window.beTracker.t({ hash: 'efd08207b6996bc9713a50b9f1ebf43b' });
+    };
+    document.head.appendChild(s);
+  })();
+
   var C = window.CONTENIDO || {};
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
