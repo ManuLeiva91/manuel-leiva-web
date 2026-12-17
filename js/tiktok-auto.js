@@ -11,11 +11,6 @@ window.TIKTOK_AUTO = [
     "foto": "img/tiktok/7718488676640050433.jpg"
   },
   {
-    "url": "https://www.tiktok.com/@manuleiva91/video/7717316141919653138",
-    "titulo": "Gracias El Salvador por hacernos parte de la construcción del…",
-    "foto": "img/tiktok/7717316141919653138.jpg"
-  },
-  {
     "url": "https://www.tiktok.com/@manuleiva91/video/7713034489043242248",
     "titulo": "Ya salió ElDiego",
     "foto": "img/tiktok/7713034489043242248.jpg"
@@ -39,5 +34,10 @@ window.TIKTOK_AUTO = [
     "url": "https://www.tiktok.com/@manuleiva91/video/7689536131280440628",
     "titulo": "Argentina lidera el Cooperativismo Mundial",
     "foto": "img/tiktok/7689536131280440628.jpg"
+  },
+  {
+    "url": "https://www.tiktok.com/@manuleiva91/video/7631280980610911509",
+    "titulo": "Cartagena Bella 🇨🇴",
+    "foto": "img/tiktok/7631280980610911509.jpg"
   }
 ];
