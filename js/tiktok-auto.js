@@ -37,7 +37,7 @@ window.TIKTOK_AUTO = [
   },
   {
     "url": "https://www.tiktok.com/@manuleiva91/video/7631280980610911509",
-    "titulo": "Cartagena Bella 🇨🇴",
+    "titulo": "Cartagena Bella",
     "foto": "img/tiktok/7631280980610911509.jpg"
   }
 ];
