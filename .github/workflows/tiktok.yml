@@ -1,0 +1,46 @@
+# Trae los últimos videos de TikTok todos los días y, si hay alguno nuevo,
+# actualiza js/tiktok-auto.js y las portadas de img/tiktok/ con un commit.
+# También se puede correr a mano desde la pestaña Actions → "Actualizar TikTok" → Run workflow.
+name: Actualizar TikTok
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # 08:17 en Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar sharp (convierte las portadas a JPG)
+        run: npm install --no-save --no-package-lock sharp
+
+      - name: Leer TikTok y actualizar la lista
+        run: node tools/actualizar-tiktok.mjs
+
+      - name: Guardar cambios
+        run: |
+          rm -rf node_modules
+          git add js/tiktok-auto.js img/tiktok
+          if git diff --cached --quiet; then
+            echo "No hay videos nuevos."
+            exit 0
+          fi
+          git config user.name "ManuLeiva91"
+          git config user.email "86171503+ManuLeiva91@users.noreply.github.com"
+          git commit -m "TikTok: actualiza la lista de videos"
+          git pull --rebase origin main
+          git push origin HEAD:main
