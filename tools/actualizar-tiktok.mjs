@@ -23,7 +23,7 @@ function tituloCorto(desc) {
   let t = String(desc || '')
     .replace(/(\s*#[^\s#]+)+\s*$/u, '')
     .replace(/[#@]([^\s#@]+)/gu, '$1')
-    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+/gu, '¶') /* un emoji suele cerrar una frase */
+    .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]+/gu, '¶') /* un emoji suele cerrar una frase */
     .replace(/\s+/g, ' ').trim();
   const corte = t.search(/[.!?…¶](?![\p{L}\p{N}])/u);
   if (corte > 15) t = t.slice(0, corte + 1);
