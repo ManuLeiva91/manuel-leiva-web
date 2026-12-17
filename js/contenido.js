@@ -74,6 +74,7 @@ window.CONTENIDO = {
     "https://www.tiktok.com/@manuleiva91/video/7462116471871737093"
   ],
   mostrarPerfilTiktok: false, /* true = embed oficial del perfil (fondo blanco, no se puede estilizar) */
+  tiktokModo: "tarjetas", /* "tarjetas" = portadas con el estilo de la web en todas las pantallas. Los videos salen solos de js/tiktok-auto.js */
 
   /* Newsletter (EnvíaloSimple): los datos salen del código de instalación del formulario:
      .../AdministratorID/205164/FormID/1/... El formulario usa el diseño de esta web

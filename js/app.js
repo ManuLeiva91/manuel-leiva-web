@@ -207,7 +207,10 @@
   function renderTiktok() {
     var box = $('#tiktok'); if (!box) return;
     var user = C.redes && C.redes.tiktok;
-    var vids = (C.tiktokVideos || []).filter(Boolean);
+    /* window.TIKTOK_AUTO sale de js/tiktok-auto.js, que se actualiza solo todos los días (tools/actualizar-tiktok.mjs).
+       Si no está o viene vacío, se usa la lista fija de contenido.js. */
+    var auto = (window.TIKTOK_AUTO || []).filter(Boolean);
+    var vids = auto.length ? auto : (C.tiktokVideos || []).filter(Boolean);
     if (vids.length) {
       /* En celulares el reproductor de TikTok se queda en negro (su control anti-bots no pasa): ahí van tarjetas */
       var tactil = window.matchMedia && matchMedia('(max-width: 767px), (pointer: coarse)').matches;
