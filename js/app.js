@@ -5,9 +5,11 @@
   'use strict';
 
   /* Estadísticas de visitas con Metricool (el hash es público, no es una clave).
-     Solo mide en manuleiva.com: las pruebas en localhost no cuentan. */
+     Solo mide en manuleiva.com: las pruebas en localhost no cuentan.
+     En /herramientas/ no se carga: esa sección promete que no hay seguimiento. */
   (function () {
     if (!/(^|\.)manuleiva\.com$/.test(location.hostname)) return;
+    if (/^\/herramientas(\/|$)/.test(location.pathname)) return;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://tracker.metricool.com/resources/be.js';

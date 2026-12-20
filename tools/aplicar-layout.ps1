@@ -17,7 +17,8 @@ $paginas = @(
   @{ f = 'charlas\index.html';    base = '../'; activo = 'charlas' },
   @{ f = 'videos\index.html';     base = '../'; activo = 'videos' },
   @{ f = 'sobre-mi\index.html';   base = '../'; activo = 'sobre-mi' },
-  @{ f = 'blog\index.html';       base = '../'; activo = 'blog' }
+  @{ f = 'blog\index.html';       base = '../'; activo = 'blog' },
+  @{ f = 'herramientas\index.html'; base = '../'; activo = 'herramientas' }
 )
 # Todos los artículos del blog (cualquier .html dentro de /blog/ que no sea el índice)
 Get-ChildItem (Join-Path $raiz 'blog') -Filter *.html -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'index.html' } | ForEach-Object {
