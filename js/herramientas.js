@@ -5,13 +5,14 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtB=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
-const CDN='https://cdn.jsdelivr.net/npm/';
+/* Las librerías se sirven desde la propia web (js/vendor/), no desde un CDN externo. Licencias en js/vendor/licencias/. */
+const VENDOR=new URL('../js/vendor/',document.baseURI).href;
 const LIBS={
-  pdfjs:[CDN+'pdfjs-dist@3.11.174/build/pdf.min.js',CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js'],
-  jszip:[CDN+'jszip@3.10.1/dist/jszip.min.js'],
-  pdflib:[CDN+'pdf-lib@1.17.1/dist/pdf-lib.min.js'],
-  qr:[CDN+'qrcode-generator@1.4.4/qrcode.js'],
-  heic:[CDN+'heic2any@0.0.4/dist/heic2any.min.js']
+  pdfjs:[VENDOR+'pdf.min.js',VENDOR+'pdf.worker.min.js'],
+  jszip:[VENDOR+'jszip.min.js'],
+  pdflib:[VENDOR+'pdf-lib.min.js'],
+  qr:[VENDOR+'qrcode.js'],
+  heic:[VENDOR+'heic2any.min.js']
 };
 const loaded={};
 function loadScript(u){return loaded[u]||(loaded[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>{delete loaded[u];rej(new Error('No se pudo cargar '+u))};document.body.appendChild(s)}))}
