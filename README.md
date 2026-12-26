@@ -16,6 +16,7 @@ css/estilos.css     → todos los estilos (colores, tipografía, responsive)
 js/contenido.js     → EL ARCHIVO PARA CARGAR CONTENIDO (eventos, notas, videos, blog, redes)
 js/app.js           → la lógica (no hace falta tocarlo para cargar contenido)
 img/                → fotos y logos (eventos/, logos/, logo/, og/)
+llms.txt, **/*.md    → versiones en texto para asistentes de IA (las genera tools/generar-estatico.cjs, no editarlas a mano)
 tools/              → ayuda para quien edita (no es parte del sitio): plantillas y script
 ```
 
@@ -28,6 +29,19 @@ powershell -File tools\aplicar-layout.ps1
 ```
 
 Para sumar una página nueva: copiar una existente, dejar las marcas vacías y agregarla a la lista `$paginas` del script (los artículos de `blog/` se detectan solos). Los links viejos tipo `/#redjar` redirigen a la página nueva con un aviso de unas pocas líneas en `index.html`.
+
+## Versión para buscadores y asistentes de IA
+
+La mayoría de los asistentes de IA no ejecuta JavaScript, así que no ve lo que `app.js` arma desde `contenido.js`. Por eso, **después de editar `contenido.js`, un artículo o `sobre-mi/`, y antes de publicar**, hay que correr desde la raíz del proyecto:
+
+```
+npm install --prefix tools --no-save --no-package-lock jsdom
+node tools/generar-estatico.cjs
+```
+
+(la primera línea, una sola vez). El script escribe ese contenido en el HTML de cada página, actualiza los datos estructurados de charlas, videos y blog, genera `llms.txt` y las versiones `.md`, y pone al día la fecha del sitemap en las páginas que cambiaron. Publica todo lo que haya en `contenido.js`: no correrlo con notas cargadas que todavía no se puedan difundir.
+
+El archivo `.nojekyll` evita que GitHub Pages convierta los `.md` en páginas HTML. No borrarlo.
 
 ## Cómo verla en tu compu
 

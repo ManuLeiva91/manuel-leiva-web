@@ -1,0 +1,37 @@
+# Manuel Leiva
+
+> Fue presidente de FACTTIC, la federación de cooperativas de tecnología de Argentina, y es socio de Redjar. Estudió comunicación social en la universidad pública y vive en Rosario.
+
+En sus palabras: «Estudié comunicación social en la universidad pública. Vivo en Rosario y soy cooperativista. Trabajo para que la tecnología argentina se haga en cooperativa, con escala y con eficiencia y velocidad.»
+
+Temas: Cooperativismo, Cooperativismo tecnológico, Economía social, Inteligencia artificial, Cooperativas de trabajo, Economía del conocimiento.
+
+Contacto: hola@manuleiva.com. Perfiles: https://www.linkedin.com/in/manuleiva, https://www.instagram.com/manuleiva91/, https://www.tiktok.com/@manuleiva91
+
+## Roles
+
+- **Redjar**: Socio y director comercial. Rosario, desde 2015. 2ª cooperativa tecnológica del país.
+- **Cooperar**: Vicepresidente del Comité de Juventud. 2026–2027. Ex presidente del Comité de Juventud (2025–2026).
+- **FACTTIC**: Ex presidente. 42 cooperativas, +500 asociados y asociadas. Fundada en 2012.
+
+## Páginas
+
+- [Sobre Manuel Leiva y Redjar](https://manuleiva.com/sobre-mi/index.md): recorrido, roles y la cooperativa donde trabaja
+- [Charlas y conferencias](https://manuleiva.com/charlas/index.md): agenda y 22 participaciones con fecha y lugar
+- [Videos y entrevistas](https://manuleiva.com/videos/index.md): 12 apariciones en medios, con descripción
+- [Blog y notas en medios](https://manuleiva.com/blog/index.md): artículos propios y notas publicadas en otros medios
+- [Herramientas libres](https://manuleiva.com/herramientas/): Herramientas gratuitas y de código abierto que funcionan enteras en tu navegador: PDF a EPUB, unir y dividir PDF, comprimir imágenes, pasar HEIC a JPG y generar códigos QR. Tus archivos no salen de tu computadora.
+
+## Artículos propios
+
+- [La potencia de la tecnología y el impacto en la comunidad](https://manuleiva.com/blog/la-potencia-de-la-tecnologia-y-el-impacto-en-la-comunidad.md) (Exposición · 26 de junio de 2025). Cómo la tecnología cooperativa puede ayudar a las cooperativas y mutuales a tener más impacto en sus comunidades: proyectos solidarios, datos de FACTTIC y la idea de cooperar entre cooperativas.
+- [Potencialidades y desafíos del cooperativismo tecnológico](https://manuleiva.com/blog/potencialidades-y-desafios-del-cooperativismo-tecnologico.md) (Estudio · Junio de 2024). Rotación de 3,7 % en las cooperativas de FACTTIC contra 21 % en el sector IT (2023), cooperativas tecnológicas que pasaron de 59 a 150 desde 2021 y tarifas entre 9 % y 17 % más bajas. Con datos de FACTTIC, CESSI e INAES.
+
+## Notas y entrevistas en medios
+
+- [Manuel Leiva: «Se puede hacer tecnología de vanguardia desde Rosario»](https://rosario.corta.com/rosario/manuel-leiva-se-puede-hacer-tecnologia-vanguardia-rosario-n28310) (Entrevista · CORTA Rosario · 17 de diciembre de 2026). Entrevista en CORTA Rosario: el 60% de las empresas de la Región Centro ya explora la inteligencia artificial, pero solo el 9% la incorporó. La oportunidad de aplicar IA y automatización a la industria argentina para generar trabajo.
+- [Expertos destacan los avances del cooperativismo en El Salvador](https://diarioelsalvador.com/dedinero/expertos-destacan-los-avances-del-cooperativismo-en-el-salvador/886197) (Nota · Diario El Salvador · 11 de diciembre de 2026). Diario El Salvador recoge las voces de España, Argentina y República Dominicana en el Congreso Internacional Cooperativas del Futuro. Manuel habla del relevo generacional y de jóvenes que son dueños desde el inicio.
+- [«Cooperar es mejor que competir», la premisa de Manuel Leiva para construir soberanía desde el cooperativismo](https://www.vertices.com.ar/d/contenidos/cooperar-es-mejor-que-competir-la-premisa-de-manuel-leiva-para-construir-soberania-de-1532/) (Entrevista · Revista Vértices · 21 de noviembre de 2026). Entrevista en Revista Vértices: soberanía tecnológica, una inteligencia artificial argentina, el valor que queda en el territorio y el balance de tres años al frente de FACTTIC.
+- [El cooperativismo, un aliado que la acción climática no puede ignorar](https://www.lacapital.com.ar/fnga/el-cooperativismo-un-aliado-que-la-accion-climatica-no-puede-ignorar-n10278797.html) (Opinión · La Capital · FNGA · 2 de septiembre de 2026). La ONU reconoció al modelo cooperativo como socio clave de la Agenda 2030. Cómo aporta el cooperativismo a la acción climática, con los ejemplos de TAU y Programa Espuma, en Rosario.
+- [El cooperativismo puede reconstruir la economía argentina](https://www.colsecornoticias.com.ar/entrevistas/wwwcolsecorcomarcooperativismo-tecnologico-manuel-leiva-economia-argentina-n13814) (Entrevista · COLSECOR Noticias · 17 de septiembre de 2025). Entrevista en COLSECOR Noticias: el cooperativismo como herramienta de respuesta rápida, el reclamo de condiciones iguales para las cooperativas de trabajo y la necesidad de una inteligencia artificial propia.
+- [Donde hay una necesidad, nace una cooperativa](https://redaccionrosario.com/2025/07/07/donde-hay-una-necesidad-nace-una-cooperativa/) (Entrevista · Redacción Rosario · 7 de julio de 2025). Entrevista antes del Día Internacional de las Cooperativas: por qué es clave dar visibilidad al aporte del sector y que los gobiernos diseñen políticas específicas para un actor productivo en crecimiento.
