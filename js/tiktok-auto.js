@@ -1,6 +1,11 @@
 /* Generado por tools/actualizar-tiktok.mjs: no editar a mano. Últimos videos del perfil de TikTok. */
 window.TIKTOK_AUTO = [
   {
+    "url": "https://www.tiktok.com/@manuleiva91/video/7724109005626297608",
+    "titulo": "Gracias 2026 por todo",
+    "foto": "img/tiktok/7724109005626297608.jpg"
+  },
+  {
     "url": "https://www.tiktok.com/@manuleiva91/video/7720299550665100552",
     "titulo": "2026 lleno de Cooperativismo",
     "foto": "img/tiktok/7720299550665100552.jpg"
@@ -34,10 +39,5 @@ window.TIKTOK_AUTO = [
     "url": "https://www.tiktok.com/@manuleiva91/video/7689537489941351698",
     "titulo": "La Conferencia Cooperativa más importante del mundo",
     "foto": "img/tiktok/7689537489941351698.jpg"
-  },
-  {
-    "url": "https://www.tiktok.com/@manuleiva91/video/7689536131280440628",
-    "titulo": "Argentina lidera el Cooperativismo Mundial",
-    "foto": "img/tiktok/7689536131280440628.jpg"
   }
 ];
