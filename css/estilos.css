@@ -57,10 +57,14 @@ button.pill.is-active{background:#E8452C;border-color:#E8452C;color:#15111A}
 .links a{color:#15111A;text-decoration:none;font-weight:600;font-size:16px;padding:12px 0}
 .links a:hover{color:#88155D}
 .ncta{display:none}
+.nacc{display:flex;align-items:center;gap:12px;flex:none}
+.idioma{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid rgba(53,18,79,.25);color:#35124F;font-weight:700;font-size:14px;text-decoration:none;transition:border-color .25s ease,color .25s ease}
+.idioma:hover{border-color:#88155D;color:#88155D}
 .burger{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid #35124F;background:transparent;color:#35124F;cursor:pointer}
 /* hero */
 .hero{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:40px;align-items:center}
 .hname{font-size:clamp(3.2rem,9cqi,8rem);line-height:1;color:#F6EEE8}
+:lang(en) .hname{font-size:clamp(2.9rem,8cqi,7.1rem)}
 .bio{font-size:17px;line-height:1.6 !important;font-weight:500;margin:22px 0 0;max-width:560px}
 .featured{background:#4A2270;color:#F6EEE8}
 .featured .thumb{aspect-ratio:16/9}

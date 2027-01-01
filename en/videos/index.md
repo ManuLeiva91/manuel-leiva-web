@@ -1,0 +1,16 @@
+# Videos and interviews with Manuel Leiva (in Spanish)
+
+> Text version of https://manuleiva.com/en/videos/
+
+- [“The BEST programmers are ARGENTINIAN”: Leiva and tech cooperatives](https://www.youtube.com/watch?v=LvAcQPlVugo) (La Capital Más · In Situ). Cooperatives can help make Argentina a technology powerhouse if technological sovereignty and local development are prioritized. They can compete with foreign companies in efficiency and speed; the main obstacle, Manuel argues, is the lack of national planning and political will.
+- [“Cutting-edge technology can be made in Rosario”](https://www.youtube.com/watch?v=WUxBii42zKA) (CORTA Rosario). Rosario's place in the technology market, how artificial intelligence changed programmers' work and why 80% of Argentina's small and medium-sized businesses still don't use AI. December 16, 2026.
+- [University Coopathon: awards and closing](https://www.youtube.com/watch?v=MYQBeq79xXs) (Fundación Grupo Sancor Seguros). Closing livestream of the University Coopathon, the national program that connects university students with real challenges from Argentine cooperatives and mutuals. November 12, 2026.
+- [School Coopathon: awards and closing](https://www.youtube.com/watch?v=OAIZ7xSTdqw) (Fundación Grupo Sancor Seguros). Awards and closing livestream of the School Coopathon, the open innovation contest for primary and secondary school cooperatives and mutuals across Argentina, promoted by Fundación Grupo Sancor Seguros, INAES and CALCME. September 23, 2026.
+- [Manuel Leiva, president of FACTTIC](https://www.youtube.com/watch?v=smOKQfChGpA) (COLSECOR). Manuel Leiva, introduced as president of FACTTIC, the Argentine federation of technology, innovation and knowledge worker cooperatives.
+- [Argentina can be a technology powerhouse](https://www.youtube.com/watch?v=XU4L8z04wy8) (RosarioPlus 98.9 · Con Códigos). Interview on “Con Códigos”, a RosarioPlus 98.9 radio show, on how Argentina can be a technology powerhouse.
+- [The labor market is creaking: an opportunity for cooperatives](https://www.youtube.com/watch?v=3PVtghud0dQ&t=783s) (El Ciudadano · Economía). Excerpt from El Ciudadano's economics show on the labor market and the role of cooperatives. The video starts at 13:03.
+- [Minga: Manuel Leiva](https://www.youtube.com/watch?v=lniJPU5Lj7s) (Radio Kermés). Conversation with Manuel Leiva on “Minga”, a Radio Kermés show.
+- [Manu Leiva pays us a visit](https://www.youtube.com/watch?v=a-VB6cgU-bY&t=17s) (Mística TV · PLR). Manuel Leiva visits PLR, a Mística TV show.
+- [Committee on Cooperatives, Mutuals and NGOs (July 22, 2025)](https://www.youtube.com/watch?v=OS-mEOZLl-4&t=5921s) (Argentine Chamber of Deputies). Full meeting of the Chamber of Deputies' Committee on Cooperatives, Mutuals and NGOs, July 22, 2025. The video opens at 1:38:41.
+- [Leadership Training Workshop: second panel](https://www.youtube.com/watch?v=e5WDrouQVm4) (Cooperar). Second panel of the Leadership Training Workshop organized by Cooperar.
+- [The Spokesman's lies about worker cooperatives](https://www.youtube.com/watch?v=pY3f_lAR2DM) (Claudio Andrés De Luca's channel). Manuel Leiva responds to what the spokesman said about worker cooperatives.

@@ -6,10 +6,10 @@
 
   /* Estadísticas de visitas con Metricool (el hash es público, no es una clave).
      Solo mide en manuleiva.com: las pruebas en localhost no cuentan.
-     En /herramientas/ no se carga: esa sección promete que no hay seguimiento. */
+     En /herramientas/ y /en/tools/ no se carga: esa sección promete que no hay seguimiento. */
   (function () {
     if (!/(^|\.)manuleiva\.com$/.test(location.hostname)) return;
-    if (/^\/herramientas(\/|$)/.test(location.pathname)) return;
+    if (/^\/(herramientas|en\/tools)(\/|$)/.test(location.pathname)) return;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://tracker.metricool.com/resources/be.js';
@@ -19,12 +19,17 @@
     document.head.appendChild(s);
   })();
 
+  /* Versión en inglés (/en/): L() elige el texto de la interfaz. El contenido se traduce en js/contenido-en.js */
+  var EN = document.documentElement.lang.slice(0, 2) === 'en';
+  function L(es, en) { return EN ? en : es; }
+
   var C = window.CONTENIDO || {};
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  var MESES = L(['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+    ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
   var PLAY = '<span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>';
 
   function attr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -57,19 +62,21 @@
     box.href = ruta(d.url || 'charlas/');
     box.innerHTML =
       '<div class="thumb"><img src="' + attr(ruta(d.foto)) + '" alt="' + attr(d.alt) + '"><span class="pill c tag">' + d.etiqueta + '</span></div>' +
-      '<div class="body"><p class="kick" style="margin-bottom:10px">Destacado</p><h3 class="d">' + d.titulo + '</h3><p class="by">' + d.detalle + '</p></div>';
+      '<div class="body"><p class="kick" style="margin-bottom:10px">' + L('Destacado', 'Featured') + '</p><h3 class="d">' + d.titulo + '</h3><p class="by">' + d.detalle + '</p></div>';
   }
   function renderProxima() {
     var box = $('#proxima'); if (!box) return;
     var e = agenda[0];
     if (!e) { box.hidden = true; return; }
-    box.innerHTML = '<span class="pill" style="border-color:#15111A">Próxima charla</span>' +
+    box.innerHTML = '<span class="pill" style="border-color:#15111A">' + L('Próxima charla', 'Next talk') + '</span>' +
       '<b>' + e.titulo + (e.lugar ? ', ' + e.lugar : '') + '</b>' +
       '<span style="font-weight:600">' + (e.fechaTexto || '') + '</span>' +
-      '<a href="' + attr(ruta('charlas/')) + '">Ver agenda →</a>';
+      '<a href="' + attr(ruta('charlas/')) + '">' + L('Ver agenda →', 'See schedule →') + '</a>';
   }
 
   /* ---------- Agenda, dónde estuve y presencia ---------- */
+  var SIN_FECHAS = '<p class="vacio">' + L('Pronto nuevas fechas. ¿Tenés un evento en mente? <a href="#contacto">Escribime</a>.',
+    'New dates coming soon. Do you have an event in mind? <a href="#contacto">Write to me</a>.') + '</p>';
   function circuloFecha(e) {
     var f = parseFecha(e.fecha);
     if (f) return '<span class="date"><b>' + f.getDate() + '</b><span>' + MESES[f.getMonth()] + ' ' + f.getFullYear() + '</span></span>';
@@ -77,7 +84,7 @@
   }
   function renderAgenda() {
     var box = $('#agenda'); if (!box) return;
-    if (!agenda.length) { box.innerHTML = '<p class="vacio">Pronto nuevas fechas. ¿Tenés un evento en mente? <a href="#contacto">Escribime</a>.</p>'; }
+    if (!agenda.length) { box.innerHTML = SIN_FECHAS; }
     else box.innerHTML = agenda.map(function (e) {
       return '<a class="ev" href="' + attr(ruta(e.url || '#contacto')) + '">' + circuloFecha(e) +
         '<div><h3 class="d">' + e.titulo + '</h3><p>' + [e.lugar, e.tipo, e.fechaTexto].filter(Boolean).join(' · ') + '</p></div></a>';
@@ -96,7 +103,7 @@
     box.innerHTML = pasados.map(function (e) {
       var pos = e.posicion ? ' style="object-position:' + attr(e.posicion) + '"' : '';
       return '<a class="card" href="' + attr(e.url ? ruta(e.url) : '#estuve') + '"><div class="thumb"><img loading="lazy" src="' + attr(ruta(e.foto)) + '" alt="' + attr(e.alt || e.titulo) + '"' + pos + '>' +
-        '<span class="pill m tag">' + (e.tipo || 'Evento') + '</span></div>' +
+        '<span class="pill m tag">' + (e.tipo || L('Evento', 'Event')) + '</span></div>' +
         '<div class="body"><h3 class="d">' + e.titulo + '</h3><p class="by">' + [e.lugar, e.fechaTexto].filter(Boolean).join(' · ') + (e.tema ? '<br>' + e.tema : '') + '</p></div></a>';
     }).join('');
   }
@@ -115,21 +122,21 @@
         ? '<p class="d placa-cifra">' + c.cifra + '</p><p style="position:relative;z-index:2;color:#F6EEE8;font-size:14px;margin:8px 0 0">' + (c.bajada || '') + '</p>'
         : '<p class="d placa-tit">' + (c.titular || '') + '</p>';
       return '<a class="card" href="' + href + '"' + ext + '><div class="thumb" style="background:' + attr(c.fondo || '#88155D') + ';display:flex;flex-direction:column;justify-content:flex-end;padding:20px">' +
-        '<span class="pill c tag">' + (c.etiqueta || 'Placa') + '</span>' + inner + '</div>' +
+        '<span class="pill c tag">' + (c.etiqueta || L('Placa', 'Post')) + '</span>' + inner + '</div>' +
         '<div class="body"><h3 class="d">' + c.titulo + '</h3><p class="by">' + (c.detalle || '') + '</p></div></a>';
     }
     var pos = c.posicion ? ' style="object-position:' + attr(c.posicion) + '"' : '';
     var esVideo = c.tipo === 'video';
     return '<a class="card" href="' + href + '"' + ext + '><div class="thumb' + (esVideo ? '' : ' tint') + '"><img loading="lazy" src="' + attr(ruta(c.foto)) + '" alt="' + attr(c.alt || '') + '"' + pos + '>' +
       (esVideo ? PLAY : '') + '<span class="pill c tag">' + (c.etiqueta || '') + '</span></div>' +
-      '<div class="body"><h3 class="d">' + c.titulo + '</h3><p class="by">' + (c.detalle || '') + (esVideo ? ' · Ver video →' : ' · Leer nota →') + '</p></div></a>';
+      '<div class="body"><h3 class="d">' + c.titulo + '</h3><p class="by">' + (c.detalle || '') + (esVideo ? L(' · Ver video →', ' · Watch video →') : L(' · Leer nota →', ' · Read article (in Spanish) →')) + '</p></div></a>';
   }
   function renderFeed() {
     var box = $('#feed'); if (!box) return;
     var items = (C.contenidos || []).filter(function (c) {
       return filtro === 'todo' || (filtro === 'notas' && c.tipo === 'nota') || (filtro === 'videos' && c.tipo === 'video') || (filtro === 'placas' && c.tipo === 'placa');
     });
-    box.innerHTML = items.length ? items.map(cardContenido).join('') : '<p class="vacio">Todavía no hay contenido de este tipo.</p>';
+    box.innerHTML = items.length ? items.map(cardContenido).join('') : '<p class="vacio">' + L('Todavía no hay contenido de este tipo.', 'There is no content of this type yet.') + '</p>';
     box.scrollLeft = 0;
   }
   function initFiltros() {
@@ -154,7 +161,7 @@
     box.innerHTML = posts.slice(0, 6).map(function (p) {
       var s = p.sizes && (p.sizes.medium || p.sizes.large || p.sizes.small);
       var img = (s && s.mediaUrl) || p.thumbnailUrl || p.mediaUrl || '';
-      var txt = p.prunedCaption || p.caption || 'Publicación de Instagram';
+      var txt = p.prunedCaption || p.caption || L('Publicación de Instagram', 'Instagram post');
       return '<a class="placa" href="' + attr(p.permalink) + '" target="_blank" rel="noopener" style="background:#15111A;padding:0">' +
         '<img loading="lazy" src="' + attr(img) + '" alt="' + attr(txt.slice(0, 120)) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a>';
     }).join('');
@@ -180,7 +187,7 @@
       box.innerHTML = posts.map(function (u) {
         var url = u.split('?')[0];
         return '<blockquote class="instagram-media" data-instgrm-permalink="' + attr(url) + '?utm_source=ig_embed" data-instgrm-version="14">' +
-          '<a href="' + attr(url) + '" target="_blank" rel="noopener">Ver esta publicación en Instagram</a></blockquote>';
+          '<a href="' + attr(url) + '" target="_blank" rel="noopener">' + L('Ver esta publicación en Instagram', 'View this post on Instagram') + '</a></blockquote>';
       }).join('');
       if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
       else cargarScript('https://www.instagram.com/embed.js', 'ig-embed');
@@ -205,7 +212,7 @@
       var m = String(o.url).match(/video\/(\d+)/); if (!m) return '';
       return '<div class="ttp"><iframe loading="lazy" src="https://www.tiktok.com/player/v1/' + m[1] +
         '?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=0&autoplay=0&music_info=0&description=0&rel=0&native_context_menu=1&closed_caption=0"' +
-        ' title="' + attr(o.titulo || ('Video ' + (i + 1) + ' de TikTok')) + '" allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+        ' title="' + attr(o.titulo || L('Video ' + (i + 1) + ' de TikTok', 'TikTok video ' + (i + 1))) + '" allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
     }).join('');
   }
   function renderTiktokNativo(box, vids) {
@@ -216,7 +223,7 @@
       var fondo = o.foto ? '#4A2270' : 'linear-gradient(160deg,#4A2270 0%,#88155D 100%)';
       return '<a class="reel" href="' + attr(o.url) + '" target="_blank" rel="noopener" style="background:' + fondo + '">' + img +
         PLAY.replace('class="play"', 'class="play" style="width:48px;height:48px"') +
-        '<span class="cap">' + attr(o.titulo || ('Video ' + (i + 1) + ' · Ver en TikTok')) + '</span></a>';
+        '<span class="cap">' + attr(o.titulo || L('Video ' + (i + 1) + ' · Ver en TikTok', 'Video ' + (i + 1) + ' · Watch on TikTok')) + '</span></a>';
     }).join('');
   }
   function renderTiktok() {
@@ -233,7 +240,7 @@
       return;
     } else if (!C.mostrarPerfilTiktok && user) {
       box.className = 'follow'; box.style.gridTemplateColumns = '1fr'; box.style.marginTop = '0';
-      box.innerHTML = '<a class="fol" href="https://www.tiktok.com/@' + attr(user) + '" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18a3 3 0 1 1-3-3"></path><path d="M9 18V4l10-1v12"></path><circle cx="16" cy="15" r="3"></circle></svg></span><div><b>Mis videos en TikTok</b><span>@' + attr(user) + '</span></div><span class="go">Ver videos →</span></a>';
+      box.innerHTML = '<a class="fol" href="https://www.tiktok.com/@' + attr(user) + '" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18a3 3 0 1 1-3-3"></path><path d="M9 18V4l10-1v12"></path><circle cx="16" cy="15" r="3"></circle></svg></span><div><b>' + L('Mis videos en TikTok', 'My TikTok videos') + '</b><span>@' + attr(user) + '</span></div><span class="go">' + L('Ver videos →', 'Watch videos →') + '</span></a>';
       return;
     } else if (C.mostrarPerfilTiktok && user) {
       box.style.gridTemplateColumns = '1fr';
@@ -245,25 +252,32 @@
 
   /* ---------- Blog ---------- */
   var BASE = document.documentElement.getAttribute('data-base') || '';   /* "../" en las páginas dentro de /blog/ */
-  function ruta(p) { return /^(https?:|#|mailto:)/.test(p || '') ? p : BASE + (p || ''); }
+  /* En inglés, las páginas del sitio van a su versión en /en/ (ver RUTAS_EN en js/contenido-en.js). Lo que no está en la lista no cambia. */
+  function ruta(p) {
+    p = p || '';
+    if (/^(https?:|#|mailto:)/.test(p)) return p;
+    var pag = p.split(/[?#]/)[0], en = EN && window.RUTAS_EN && window.RUTAS_EN[pag];
+    return BASE + (en ? en + p.slice(pag.length) : p);
+  }
   function entradasBlog() {
     return (C.blog || []).filter(function (b) { return b && b.titulo && b.url; })
       .sort(function (a, b) { return String(b.fecha || '').localeCompare(String(a.fecha || '')); });
   }
   function cardBlog(b) {
     var ext = b.tipo === 'externa', pos = b.posicion ? ' style="object-position:' + attr(b.posicion) + '"' : '';
-    var meta = ext ? [b.medio, b.fechaTexto].filter(Boolean).join(' · ') + ' · Leer nota →' : [b.fechaTexto, b.lectura].filter(Boolean).join(' · ') + ' · Leer →';
+    var meta = ext ? [b.medio, b.fechaTexto].filter(Boolean).join(' · ') + L(' · Leer nota →', ' · Read article (in Spanish) →') : [b.fechaTexto, b.lectura].filter(Boolean).join(' · ') + L(' · Leer →', ' · Read →');
     return '<a class="card" href="' + attr(ruta(b.url)) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<div class="thumb">' + (b.foto ? '<img loading="lazy" src="' + attr(ruta(b.foto)) + '" alt="' + attr(b.alt || '') + '"' + pos + '>' : '') +
-      '<span class="pill c tag">' + attr(b.etiqueta || 'Nota') + '</span></div>' +
+      '<span class="pill c tag">' + attr(b.etiqueta || L('Nota', 'Article')) + '</span></div>' +
       '<div class="body"><h3 class="d">' + attr(b.titulo) + '</h3>' + (b.resumen ? '<p class="blogres">' + attr(b.resumen) + '</p>' : '') +
       '<p class="by">' + attr(meta) + '</p></div></a>';
   }
-  var CATEGORIAS = { estudio: 'Estudios', nota: 'Notas en medios', opinion: 'Opinión', exposicion: 'Exposiciones' };
+  var CATEGORIAS = L({ estudio: 'Estudios', nota: 'Notas en medios', opinion: 'Opinión', exposicion: 'Exposiciones' },
+    { estudio: 'Studies', nota: 'In the media', opinion: 'Opinion', exposicion: 'Presentations' });
   function renderBlog() {
     var box = $('#blog-lista'); if (!box) return;
     var todas = entradasBlog(), lim = parseInt(box.getAttribute('data-limite'), 10);
-    if (!todas.length) { box.innerHTML = '<p class="vacio">Pronto nuevas notas.</p>'; var f0 = $('#blog-filtros'); if (f0) f0.hidden = true; return; }
+    if (!todas.length) { box.innerHTML = '<p class="vacio">' + L('Pronto nuevas notas.', 'New articles coming soon.') + '</p>'; var f0 = $('#blog-filtros'); if (f0) f0.hidden = true; return; }
     var actual = 'todo';
     function pintar() {
       var items = todas.filter(function (b) { return actual === 'todo' || b.categoria === actual; });
@@ -274,7 +288,7 @@
     if (fil) {
       var cats = []; todas.forEach(function (b) { if (b.categoria && cats.indexOf(b.categoria) < 0) cats.push(b.categoria); });
       if (cats.length > 1) {
-        fil.innerHTML = '<button class="pill is-active" type="button" data-cat="todo" aria-pressed="true">Todo</button>' +
+        fil.innerHTML = '<button class="pill is-active" type="button" data-cat="todo" aria-pressed="true">' + L('Todo', 'All') + '</button>' +
           cats.map(function (c) { return '<button class="pill" type="button" data-cat="' + attr(c) + '" aria-pressed="false">' + attr(CATEGORIAS[c] || c) + '</button>'; }).join('');
         fil.hidden = false;
         $$('button', fil).forEach(function (b) {
@@ -292,6 +306,7 @@
   /* Datos estructurados (JSON-LD) que se arman desde contenido.js: próximos eventos y blog */
   function inyectarJsonLd() {
     if (!$('#inicio')) return;
+    var WEB_BLOG = 'https://manuleiva.com/' + L('blog/', 'en/blog/');
     var g = [], persona = { '@id': 'https://manuleiva.com/#persona' };
     agenda.forEach(function (e) {
       if (!e.fecha || !e.ciudad) return;
@@ -300,16 +315,16 @@
         startDate: e.fecha, endDate: e.fechaFin || e.fecha,
         eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: e.ciudad, address: { '@type': 'PostalAddress', addressLocality: e.ciudad, addressRegion: e.region || undefined, addressCountry: e.pais || 'AR' } },
-        image: 'https://manuleiva.com/' + (e.foto || 'img/og/manuel-leiva-og.jpg'), url: 'https://manuleiva.com/charlas/',
+        image: 'https://manuleiva.com/' + (e.foto || 'img/og/manuel-leiva-og.jpg'), url: 'https://manuleiva.com/' + L('charlas/', 'en/talks/'),
         offers: e.entradas ? { '@type': 'Offer', url: e.entradas, price: e.precio || 0, priceCurrency: e.moneda || 'ARS', availability: 'https://schema.org/InStock' } : undefined,
         performer: persona, organizer: persona
       });
     });
     var propias = entradasBlog().filter(function (b) { return b.tipo === 'articulo'; });
     if (propias.length) g.push({
-      '@type': 'Blog', '@id': 'https://manuleiva.com/blog/#blog', url: 'https://manuleiva.com/blog/', name: 'Blog de Manuel Leiva', inLanguage: 'es-AR', author: persona,
+      '@type': 'Blog', '@id': WEB_BLOG + '#blog', url: WEB_BLOG, name: L('Blog de Manuel Leiva', 'Manuel Leiva\'s blog'), inLanguage: L('es-AR', 'en'), author: persona,
       blogPost: propias.map(function (b) {
-        return { '@type': 'BlogPosting', headline: b.titulo, url: 'https://manuleiva.com/' + b.url, datePublished: b.fecha, author: persona, description: b.resumen || undefined, image: b.foto ? 'https://manuleiva.com/' + b.foto : undefined };
+        return { '@type': 'BlogPosting', headline: b.titulo, url: 'https://manuleiva.com/' + ruta(b.url).slice(BASE.length), datePublished: b.fecha, author: persona, description: b.resumen || undefined, image: b.foto ? 'https://manuleiva.com/' + b.foto : undefined };
       })
     });
     if (!g.length) return;
@@ -326,7 +341,7 @@
     function txt(id, t) { var e = $(id); if (e) e.textContent = t || ''; }
     function pills(id, arr) { var e = $(id); if (e) e.innerHTML = (arr || []).map(function (t) { return '<span class="pill">' + attr(t) + '</span>'; }).join(''); }
     txt('#rj-kicker', R.kicker); txt('#rj-titulo', R.titulo); txt('#rj-intro', R.intro);
-    txt('#rj-direccion', R.direccion ? 'Estamos en ' + R.direccion + '.' : '');
+    txt('#rj-direccion', R.direccion ? L('Estamos en ', 'We are at ') + R.direccion + '.' : '');
     var a = $('#rj-sitio'); if (a) { if (R.sitio) { a.href = R.sitio; a.textContent = R.sitioTexto || R.sitio; } else a.hidden = true; }
     [['#rj-foto', R.foto, R.alt, R.posicion], ['#rj-foto2', R.foto2, R.alt2, R.posicion2]].forEach(function (f) {
       var im = $(f[0]); if (!im) return;
@@ -372,7 +387,7 @@
         player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0' + (v.inicio ? '&start=' + parseInt(v.inicio, 10) : '') +
           '" title="' + attr(v.titulo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       } else {
-        player.innerHTML = '<button class="vposter" type="button" aria-label="Reproducir: ' + attr(v.titulo) + '"><img src="' + attr(miniatura(v)) + '" alt="">' + PLAY + '</button>';
+        player.innerHTML = '<button class="vposter" type="button" aria-label="' + L('Reproducir: ', 'Play: ') + attr(v.titulo) + '"><img src="' + attr(miniatura(v)) + '" alt="">' + PLAY + '</button>';
         $('.vposter', player).addEventListener('click', function () { mostrar(actual, true); });
       }
     }
@@ -420,7 +435,7 @@
         '<div><h3 class="d">' + e.titulo + '</h3><p>' + [e.lugar, e.tipo, e.fechaTexto].filter(Boolean).join(' · ') + '</p></div></' + tag + '>';
     }
     if (prox) prox.innerHTML = agenda.length ? agenda.slice(0, 3).map(function (e) { return fila(e, false); }).join('')
-      : '<p class="vacio">Pronto nuevas fechas. ¿Tenés un evento en mente? <a href="#contacto">Escribime</a>.</p>';
+      : SIN_FECHAS;
     if (ult) ult.innerHTML = yaPasaron.slice(0, 3).map(function (e) { return fila(e, true); }).join('');
   }
 
@@ -440,7 +455,7 @@
     var t0 = performance.now();
     function step(now) {
       var k = Math.min(1, (now - t0) / 1400);
-      n.textContent = pre + Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString('es-AR') + suf;
+      n.textContent = pre + Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString(L('es-AR', 'en-US')) + suf;
       if (k < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -469,7 +484,8 @@
     var code = $('#v2-captcha'), btn = $('button[type="submit"]', f);
     var cap = { id: '', sess: '' }, busy = false, pedido = false;
     var contacto = (C.redes && C.redes.email) || '';
-    var fallo = 'No pudimos completar la suscripción. Probá de nuevo en unos minutos' + (contacto ? ' o escribinos a ' + contacto : '') + '.';
+    var fallo = L('No pudimos completar la suscripción. Probá de nuevo en unos minutos' + (contacto ? ' o escribinos a ' + contacto : ''),
+      'We could not complete your subscription. Try again in a few minutes' + (contacto ? ' or write to ' + contacto : '')) + '.';
 
     function loadCaptcha() {
       fetch(BASE + 'getcaptcha/AdministratorID/' + E.administratorId + '/FormID/' + E.formId, { credentials: 'include' })
@@ -483,14 +499,14 @@
 
     function respuesta(res) {
       var err = res && res.error && res.error.code;
-      if (err === 'errorMsg_invalidCaptcha') { msg.textContent = 'El código de la imagen no coincide. Probá de nuevo.'; loadCaptcha(); }
-      else if (err === 'errorMsg_formValidations') { msg.textContent = (res.error.data && res.error.data.Email) ? 'La dirección de correo no es válida.' : 'Revisá los datos e intentá de nuevo.'; loadCaptcha(); }
-      else if (err === 'errorMsg_reachedRequestLimit') { msg.textContent = 'Hay muchos pedidos en este momento. Probá de nuevo en unos minutos.'; }
+      if (err === 'errorMsg_invalidCaptcha') { msg.textContent = L('El código de la imagen no coincide. Probá de nuevo.', 'The code does not match the image. Please try again.'); loadCaptcha(); }
+      else if (err === 'errorMsg_formValidations') { msg.textContent = (res.error.data && res.error.data.Email) ? L('La dirección de correo no es válida.', 'The email address is not valid.') : L('Revisá los datos e intentá de nuevo.', 'Check your details and try again.'); loadCaptcha(); }
+      else if (err === 'errorMsg_reachedRequestLimit') { msg.textContent = L('Hay muchos pedidos en este momento. Probá de nuevo en unos minutos.', 'There are too many requests right now. Try again in a few minutes.'); }
       else if (err || !res || !res.result) { msg.textContent = fallo; }
       else {
         msg.textContent = res.result.needConfirmation
-          ? 'Te enviamos un correo para confirmar tu suscripción. Revisá tu bandeja de entrada (y el spam).'
-          : '¡Listo! Ya estás suscripto.';
+          ? L('Te enviamos un correo para confirmar tu suscripción. Revisá tu bandeja de entrada (y el spam).', 'We sent you an email to confirm your subscription. Check your inbox (and your spam folder).')
+          : L('¡Listo! Ya estás suscripto.', 'Done! You are subscribed.');
         mailInput.value = ''; loadCaptcha();
       }
     }
@@ -498,9 +514,9 @@
       ev.preventDefault();
       if (busy) return;
       var mail = mailInput.value.trim();
-      if (!mail) { msg.textContent = 'Escribí tu email.'; return; }
-      if (!cap.id || !code.value.trim()) { pedirCaptcha(); msg.textContent = 'Escribí el código de la imagen y tocá Suscribirme.'; if (!box.hidden) code.focus(); return; }
-      busy = true; btn.disabled = true; msg.textContent = 'Enviando…';
+      if (!mail) { msg.textContent = L('Escribí tu email.', 'Enter your email.'); return; }
+      if (!cap.id || !code.value.trim()) { pedirCaptcha(); msg.textContent = L('Escribí el código de la imagen y tocá Suscribirme.', 'Enter the code shown in the image and tap Subscribe.'); if (!box.hidden) code.focus(); return; }
+      busy = true; btn.disabled = true; msg.textContent = L('Enviando…', 'Sending…');
       var cb = 'envialoCb' + Date.now(), s = document.createElement('script'), hecho = false;
       function fin(res) {
         if (hecho) return; hecho = true;
@@ -524,10 +540,10 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var mail = $('#v2-mail').value.trim();
-      if (!mail) { msg.textContent = 'Escribí tu email.'; return; }
+      if (!mail) { msg.textContent = L('Escribí tu email.', 'Enter your email.'); return; }
       var to = (C.redes && C.redes.email) || '';
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Quiero recibir novedades') + '&body=' + encodeURIComponent('Sumame a la lista: ' + mail);
-      msg.textContent = 'Se abrió tu correo para confirmar la suscripción.';
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(L('Quiero recibir novedades', 'I want to receive your newsletter')) + '&body=' + encodeURIComponent(L('Sumame a la lista: ', 'Add me to the list: ') + mail);
+      msg.textContent = L('Se abrió tu correo para confirmar la suscripción.', 'Your email app opened to confirm the subscription.');
     });
   }
 

@@ -11,9 +11,12 @@ charlas/            → agenda, "ya pasaron", dónde estuve, presencia de FACTTI
 videos/             → reproductor y lista de videos (acepta /videos/?v=ID)
 blog/               → índice con selector + un .html por artículo
 sobre-mi/           → quién soy y, a continuación, Redjar
+en/                 → versión en inglés de todas las páginas (ver "Versión en inglés")
 404.html, robots.txt, sitemap.xml
 css/estilos.css     → todos los estilos (colores, tipografía, responsive)
 js/contenido.js     → EL ARCHIVO PARA CARGAR CONTENIDO (eventos, notas, videos, blog, redes)
+js/contenido-en.js  → traducción al inglés de lo que está en contenido.js
+js/idioma.js        → muestra la web en español o inglés según el navegador
 js/app.js           → la lógica (no hace falta tocarlo para cargar contenido)
 img/                → fotos y logos (eventos/, logos/, logo/, og/)
 llms.txt, **/*.md    → versiones en texto para asistentes de IA (las genera tools/generar-estatico.cjs, no editarlas a mano)
@@ -42,6 +45,18 @@ node tools/generar-estatico.cjs
 (la primera línea, una sola vez). El script escribe ese contenido en el HTML de cada página, actualiza los datos estructurados de charlas, videos y blog, genera `llms.txt` y las versiones `.md`, y pone al día la fecha del sitemap en las páginas que cambiaron. Publica todo lo que haya en `contenido.js`: no correrlo con notas cargadas que todavía no se puedan difundir.
 
 El archivo `.nojekyll` evita que GitHub Pages convierta los `.md` en páginas HTML. No borrarlo.
+
+## Versión en inglés
+
+Cada página tiene su par en `/en/`: `/en/`, `/en/talks/`, `/en/videos/`, `/en/blog/`, `/en/tools/`, `/en/about/` y los artículos en `/en/blog/`.
+
+**Cómo se elige el idioma** (`js/idioma.js`): quien llega a una página en español con el navegador en otro idioma pasa a la versión en inglés; con el navegador en español, se queda. El botón EN / ES del menú cambia de idioma y la elección se recuerda. Los links a `/en/` se respetan siempre y los buscadores no se redirigen.
+
+**Al cargar contenido nuevo en `contenido.js`:** sumar en `js/contenido-en.js` una línea `"texto en español": "texto en inglés"` por cada texto nuevo (idéntico al original). Las fechas se traducen solas. Lo que falte se muestra en español, y `node tools/generar-estatico.cjs` lista lo que quedó sin traducir.
+
+**Al cambiar textos escritos en una página** (HTML): hacer el mismo cambio en su par de `en/`. El menú, el contacto y el pie en inglés están en `tools/plantillas/en/`. Los textos de la interfaz en `app.js` y `herramientas.js` llevan los dos idiomas juntos: `L('español', 'inglés')` y `T('español', 'inglés')`.
+
+**Al publicar un artículo:** copiar un artículo de `en/blog/`, traducirlo, poner en los dos archivos los `<link rel="alternate" hreflang="...">` que los unen, agregarlo a `RUTAS_EN` en `contenido-en.js` y al sitemap, y correr `aplicar-layout.ps1` y el generador. Si no se traduce, no poner la línea `hreflang="en"`: la página queda solo en español.
 
 ## Cómo verla en tu compu
 

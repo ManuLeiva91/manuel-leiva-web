@@ -9,10 +9,13 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://manuleiva.com/">
 <link rel="alternate" type="text/plain" href="https://manuleiva.com/llms.txt">
-<link rel="alternate" hreflang="es-AR" href="https://manuleiva.com/">
+<link rel="alternate" hreflang="es" href="https://manuleiva.com/">
+<link rel="alternate" hreflang="en" href="https://manuleiva.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://manuleiva.com/">
+<script src="js/idioma.js"></script>
 <meta property="og:site_name" content="Manuel Leiva">
 <meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manuleiva.com/">
 <meta property="og:title" content="Manuel Leiva · Cooperar es mejor que competir">
@@ -93,7 +96,7 @@
   ]
 }
 </script>
-<script>(function(){var m={"#charlas":"charlas/","#videos":"videos/","#quien":"sobre-mi/","#redjar":"sobre-mi/#redjar","#blog":"blog/"},d=m[location.hash];if(d)location.replace(d);})();</script>
+<script>(function(){if(window.CAMBIANDO_IDIOMA)return;var m={"#charlas":"charlas/","#videos":"videos/","#quien":"sobre-mi/","#redjar":"sobre-mi/#redjar","#blog":"blog/"},d=m[location.hash];if(d)location.replace(d);})();</script>
 <link rel="dns-prefetch" href="//i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,8 +123,11 @@
 <a href="./sobre-mi/" data-nav="sobre-mi">Sobre mí</a>
 <a href="./#redes" data-nav="redes">Redes</a>
 </nav>
+<div class="nacc">
+<a class="idioma" href="./en/" hreflang="en" lang="en" data-idioma="en" aria-label="View this page in English" title="English">EN</a>
 <a class="btn ncta" href="#contacto">Hagamos contacto</a>
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
 </div>
 </div>
 </header>

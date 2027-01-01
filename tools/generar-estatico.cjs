@@ -6,6 +6,7 @@
    - los datos estructurados (JSON-LD) de charlas, videos y blog
    - las versiones en Markdown de cada página y artículo, y llms.txt
    - la fecha lastmod del sitemap en las páginas que cambiaron
+   Todo eso en español y en inglés (/en/, con js/contenido-en.js). Al final avisa qué textos no tienen traducción.
 
    Uso, desde la raíz del proyecto (la primera línea, una sola vez):
      npm install --prefix tools --no-save --no-package-lock jsdom
@@ -17,6 +18,11 @@ const { JSDOM } = require('jsdom');
 
 const RAIZ = path.resolve(__dirname, '..');
 const WEB = 'https://manuleiva.com/';
+/* Páginas en cada idioma: carpeta en español → carpeta en inglés */
+const PAGINAS = {
+  es: { inicio: '', charlas: 'charlas/', videos: 'videos/', blog: 'blog/', sobreMi: 'sobre-mi/', herramientas: 'herramientas/' },
+  en: { inicio: 'en/', charlas: 'en/talks/', videos: 'en/videos/', blog: 'en/blog/', sobreMi: 'en/about/', herramientas: 'en/tools/' }
+};
 const PERSONA = { '@type': 'Person', '@id': WEB + '#persona', name: 'Manuel Leiva', url: WEB };
 
 /* ---------- Archivos (se respeta el fin de línea que ya tenían) ---------- */
@@ -31,13 +37,16 @@ function guardar(f, texto) {
 }
 
 /* ---------- Página renderizada con el app.js real ---------- */
-const codigo = ['js/contenido.js', 'js/app.js'].map(leer);
-async function renderizar(archivo) {
+const codigo = {
+  es: ['js/contenido.js', 'js/app.js'].map(leer),
+  en: ['js/contenido.js', 'js/contenido-en.js', 'js/app.js'].map(leer)
+};
+async function renderizar(archivo, idioma) {
   const dom = new JSDOM(leer(archivo), { url: 'http://localhost/' + archivo, runScripts: 'outside-only' });
   if (dom.window.document.readyState === 'loading') {
     await new Promise((ok) => dom.window.document.addEventListener('DOMContentLoaded', ok));
   }
-  codigo.forEach((js) => dom.window.eval(js));
+  codigo[idioma].forEach((js) => dom.window.eval(js));
   return dom.window;
 }
 
@@ -119,35 +128,45 @@ function aMarkdown(nodo, base) {
   });
   return bloques(nodo).join('\n\n');
 }
-const documento = (titulo, url, cuerpo) =>
-  `# ${titulo}\n\n> Versión en texto de ${url}\n\n${cuerpo.filter(Boolean).join('\n\n')}\n`;
+const documento = (titulo, url, cuerpo, idioma) =>
+  `# ${titulo}\n\n> ${idioma === 'en' ? 'Text version of' : 'Versión en texto de'} ${url}\n\n${cuerpo.filter(Boolean).join('\n\n')}\n`;
 
-(async () => {
-  const cambiadas = [];
+const cambiadas = [];
+async function generar(idioma) {
+  const EN = idioma === 'en';
+  const L = (es, en) => EN ? en : es;
+  const P = PAGINAS[idioma];
   const publicar = (archivo, url, html) => { if (guardar(archivo, html)) cambiadas.push(url); };
   const interior = (doc, ids) => ids.map((id) => ({ id, interior: doc.getElementById(id).innerHTML }));
   const completo = (doc, ids) => ids.map((id) => ({ id, completo: doc.getElementById(id).outerHTML }));
 
   /* ---------- Inicio ---------- */
-  let win = await renderizar('index.html');
+  let win = await renderizar(P.inicio + 'index.html', idioma);
   const C = win.CONTENIDO;
+  if (EN && win.SIN_TRADUCIR.length) {
+    console.log('  Sin traducir (sumarlos a js/contenido-en.js):');
+    win.SIN_TRADUCIR.forEach((t) => console.log('    - ' + t));
+  }
+  /* Artículo: su dirección en este idioma. Si no está traducido, queda la página en español. */
+  const pagina = (u) => (EN && win.RUTAS_EN[u]) || u;
+  C.blog.forEach((b) => { if (b.tipo === 'articulo') b.url = pagina(b.url); });
   let doc = win.document;
   const persona = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find((n) => n['@type'] === 'Person');
-  publicar('index.html', WEB, ponerAlternate(reemplazar(leer('index.html'), [
+  publicar(P.inicio + 'index.html', WEB + P.inicio, ponerAlternate(reemplazar(leer(P.inicio + 'index.html'), [
     ...interior(doc, ['destacado', 'feed', 'agenda-home', 'ultimas-home']),
     ...completo(doc, ['adelanto-videos', 'adel-foto'])
-  ]), WEB + 'llms.txt', 'text/plain'));
+  ]), WEB + P.inicio + 'llms.txt', 'text/plain'));
 
   /* ---------- Charlas ---------- */
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   const dia = (s) => { const [a, m, d] = s.split('-'); return new Date(+a, m - 1, +d); };
   const esProximo = (e) => typeof e.proximo === 'boolean' ? e.proximo : !!e.fecha && dia(e.fechaFin || e.fecha) >= hoy;
   const eventos = C.eventos.filter((e) => e.quien !== 'facttic').sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-  const esVirtual = (e) => /streaming/i.test(e.lugar || '');
+  const esVirtual = (e) => /stream/i.test(e.lugar || '');
 
-  doc = (await renderizar('charlas/index.html')).document;
-  publicar('charlas/index.html', WEB + 'charlas/', ponerAlternate(ponerJsonLd(
-    reemplazar(leer('charlas/index.html'), interior(doc, ['agenda', 'agenda-pasados', 'estuve', 'presencia'])),
+  doc = (await renderizar(P.charlas + 'index.html', idioma)).document;
+  publicar(P.charlas + 'index.html', WEB + P.charlas, ponerAlternate(ponerJsonLd(
+    reemplazar(leer(P.charlas + 'index.html'), interior(doc, ['agenda', 'agenda-pasados', 'estuve', 'presencia'])),
     eventos.filter((e) => e.fecha).map((e) => ({
       '@type': 'Event',
       name: e.titulo,
@@ -162,25 +181,26 @@ const documento = (titulo, url, cuerpo) =>
           ? { '@type': 'PostalAddress', addressLocality: e.ciudad, addressRegion: e.region, addressCountry: e.pais }
           : e.lugar },
       image: e.foto ? WEB + e.foto : undefined,
-      url: WEB + 'charlas/',
-      [e.tipo === 'Asamblea' ? 'attendee' : 'performer']: PERSONA
+      url: WEB + P.charlas,
+      [e.tipo === L('Asamblea', 'Assembly') ? 'attendee' : 'performer']: PERSONA
     }))
-  ), WEB + 'charlas/index.md', 'text/markdown'));
+  ), WEB + P.charlas + 'index.md', 'text/markdown'));
   const itemEvento = (e) => `- **${e.titulo}** (${unir([e.tipo, e.lugar, e.fechaTexto])})` +
-    (e.tema ? `. ${e.tema}` : '') + (e.url ? `. ${enlace('Más información', absoluta(e.url))}` : '');
+    (e.tema ? `. ${e.tema}` : '') + (e.url ? `. ${enlace(L('Más información', 'More information'), absoluta(e.url))}` : '');
   const proximos = eventos.filter(esProximo).reverse();
-  guardar('charlas/index.md', documento('Charlas y conferencias de Manuel Leiva', WEB + 'charlas/', [
-    'Congresos, paneles, charlas y encuentros donde participó Manuel Leiva. Para invitarlo a un evento: hola@manuleiva.com.',
-    proximos.length ? '## Próximas\n\n' + proximos.map(itemEvento).join('\n') : '',
-    '## Ya pasaron\n\n' + eventos.filter((e) => !esProximo(e)).map(itemEvento).join('\n')
-  ]));
+  guardar(P.charlas + 'index.md', documento(L('Charlas y conferencias de Manuel Leiva', 'Talks and conferences by Manuel Leiva'), WEB + P.charlas, [
+    L('Congresos, paneles, charlas y encuentros donde participó Manuel Leiva. Para invitarlo a un evento: hola@manuleiva.com.',
+      'Congresses, panels, talks and gatherings Manuel Leiva has taken part in. To invite him to an event: hola@manuleiva.com.'),
+    proximos.length ? L('## Próximas', '## Upcoming') + '\n\n' + proximos.map(itemEvento).join('\n') : '',
+    L('## Ya pasaron', '## Past events') + '\n\n' + eventos.filter((e) => !esProximo(e)).map(itemEvento).join('\n')
+  ], idioma));
 
   /* ---------- Videos: la lista estática lleva links a YouTube (app.js la cambia por botones) ---------- */
   const videos = C.videos.filter((v) => v.id);
   const listaVideos = '\n' + videos.map((v) =>
     `<a class="vitem" role="listitem" href="${escapar(urlVideo(v))}" target="_blank" rel="noopener"><span class="vt"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""></span><span><b>${escapar(v.titulo)}</b><small>${escapar(v.medio)}</small></span></a>`
   ).join('\n') + '\n';
-  let html = reemplazar(leer('videos/index.html'), [{ id: 'video-lista', interior: listaVideos }]);
+  let html = reemplazar(leer(P.videos + 'index.html'), [{ id: 'video-lista', interior: listaVideos }]);
   html = html.replace(/(<script type="application\/ld\+json">\n)([\s\S]*?)(\n<\/script>)/, (m, a, json, z) => {
     const ld = JSON.parse(json);
     ld['@graph'].find((n) => n['@type'] === 'CollectionPage').mainEntity = {
@@ -189,10 +209,10 @@ const documento = (titulo, url, cuerpo) =>
     };
     return a + JSON.stringify(ld).replace(/</g, '\\u003c') + z;
   });
-  publicar('videos/index.html', WEB + 'videos/', ponerAlternate(html, WEB + 'videos/index.md', 'text/markdown'));
-  guardar('videos/index.md', documento('Videos y entrevistas de Manuel Leiva', WEB + 'videos/', [
+  publicar(P.videos + 'index.html', WEB + P.videos, ponerAlternate(html, WEB + P.videos + 'index.md', 'text/markdown'));
+  guardar(P.videos + 'index.md', documento(L('Videos y entrevistas de Manuel Leiva', 'Videos and interviews with Manuel Leiva (in Spanish)'), WEB + P.videos, [
     videos.map((v) => `- ${enlace(v.titulo, urlVideo(v))} (${v.medio})${v.descripcion ? '. ' + v.descripcion : ''}`).join('\n')
-  ]));
+  ], idioma));
 
   /* ---------- Blog ---------- */
   const entradas = C.blog.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
@@ -202,74 +222,82 @@ const documento = (titulo, url, cuerpo) =>
   const otras = C.contenidos.filter((c) => c.tipo === 'nota' && !yaListadas.has(c.url));
   const urlMd = (b) => WEB + b.url.replace(/\.html$/, '.md');
 
-  doc = (await renderizar('blog/index.html')).document;
-  publicar('blog/index.html', WEB + 'blog/', ponerAlternate(ponerJsonLd(
-    reemplazar(leer('blog/index.html'), interior(doc, ['blog-lista'])),
+  doc = (await renderizar(P.blog + 'index.html', idioma)).document;
+  publicar(P.blog + 'index.html', WEB + P.blog, ponerAlternate(ponerJsonLd(
+    reemplazar(leer(P.blog + 'index.html'), interior(doc, ['blog-lista'])),
     [{
-      '@type': 'Blog', '@id': WEB + 'blog/#blog', url: WEB + 'blog/', name: 'Blog de Manuel Leiva', inLanguage: 'es-AR', author: PERSONA,
+      '@type': 'Blog', '@id': WEB + P.blog + '#blog', url: WEB + P.blog, name: L('Blog de Manuel Leiva', "Manuel Leiva's blog"), inLanguage: L('es-AR', 'en'), author: PERSONA,
       blogPost: propias.map((b) => ({ '@type': 'BlogPosting', '@id': WEB + b.url + '#articulo', headline: b.titulo, url: WEB + b.url, datePublished: b.fecha, author: PERSONA, description: b.resumen, image: b.foto ? WEB + b.foto : undefined }))
     }, {
-      '@type': 'ItemList', name: 'Manuel Leiva en medios',
+      '@type': 'ItemList', name: L('Manuel Leiva en medios', 'Manuel Leiva in the media'),
       itemListElement: externas.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: b.url, name: b.titulo, description: unir([b.medio, b.fechaTexto, b.resumen]) }))
     }]
-  ), WEB + 'blog/index.md', 'text/markdown'));
+  ), WEB + P.blog + 'index.md', 'text/markdown'));
   const itemPropio = (b) => `- ${enlace(b.titulo, urlMd(b))} (${unir([b.etiqueta, b.fechaTexto])}). ${b.resumen}`;
   const itemExterno = (b) => `- ${enlace(b.titulo, b.url)} (${unir([b.etiqueta, b.medio, b.fechaTexto])}). ${b.resumen}`;
   const itemOtra = (c) => `- ${enlace(c.titulo, c.url)} (${c.detalle})`;
-  guardar('blog/index.md', documento('Blog de Manuel Leiva', WEB + 'blog/', [
-    '## Artículos propios\n\n' + propias.map(itemPropio).join('\n'),
-    '## Notas y entrevistas en medios\n\n' + [...externas.map(itemExterno), ...otras.map(itemOtra)].join('\n')
-  ]));
-  propias.forEach((b) => {
+  guardar(P.blog + 'index.md', documento(L('Blog de Manuel Leiva', "Manuel Leiva's blog"), WEB + P.blog, [
+    L('## Artículos propios', '## Own articles') + '\n\n' + propias.map(itemPropio).join('\n'),
+    L('## Notas y entrevistas en medios', '## Articles and interviews in the media (in Spanish)') + '\n\n' + [...externas.map(itemExterno), ...otras.map(itemOtra)].join('\n')
+  ], idioma));
+  propias.filter((b) => b.url.startsWith(P.blog)).forEach((b) => {
     const original = leer(b.url);
     guardar(b.url, ponerAlternate(original, urlMd(b), 'text/markdown'));
     const articulo = new JSDOM(original).window.document.querySelector('main article');
     articulo.querySelectorAll('.art-autor, a[href="./"], a[href="#contacto"]').forEach((x) => x.remove());
     articulo.querySelectorAll('a').forEach((x) => { if (x.textContent.trim() === '↩') x.remove(); });
     const [titulo, ...resto] = aMarkdown(articulo, WEB + b.url).split(/^(?=# )/m).pop().split('\n\n');
-    guardar(b.url.replace(/\.html$/, '.md'), documento(titulo.replace(/^# /, ''), WEB + b.url, resto));
+    guardar(b.url.replace(/\.html$/, '.md'), documento(titulo.replace(/^# /, ''), WEB + b.url, resto, idioma));
   });
 
   /* ---------- Sobre mí ---------- */
-  doc = (await renderizar('sobre-mi/index.html')).document;
-  publicar('sobre-mi/index.html', WEB + 'sobre-mi/', ponerAlternate(
-    reemplazar(leer('sobre-mi/index.html'), completo(doc, ['redjar'])), WEB + 'sobre-mi/index.md', 'text/markdown'));
+  doc = (await renderizar(P.sobreMi + 'index.html', idioma)).document;
+  publicar(P.sobreMi + 'index.html', WEB + P.sobreMi, ponerAlternate(
+    reemplazar(leer(P.sobreMi + 'index.html'), completo(doc, ['redjar'])), WEB + P.sobreMi + 'index.md', 'text/markdown'));
   const roles = Array.from(doc.querySelectorAll('#quien .role')).map((r) =>
     `- **${r.querySelector('img').alt.split(',')[0]}**: ${r.querySelector('b').textContent}. ${r.querySelector('p').textContent}`).join('\n');
   const bio = Array.from(doc.querySelectorAll('#quien p')).find((p) => !p.className && !p.closest('.role')).textContent.trim();
   const R = C.redjar;
-  guardar('sobre-mi/index.md', documento('Sobre Manuel Leiva', WEB + 'sobre-mi/', [
+  guardar(P.sobreMi + 'index.md', documento(L('Sobre Manuel Leiva', 'About Manuel Leiva'), WEB + P.sobreMi, [
     bio, '## Roles\n\n' + roles,
     '## Redjar\n\n' + R.intro, ...R.parrafos,
     R.cifras.map((x) => `- ${x.prefijo || ''}${x.n} ${x.texto}`).join('\n'),
-    '### Historia\n\n' + R.historia.map((x) => `- **${x.anio}**: ${x.texto}`).join('\n'),
-    '### Servicios\n\n' + R.servicios.map((x) => `- **${x.t}**: ${x.d}`).join('\n'),
-    `Modalidades: ${R.modalidades.join(', ')}.`,
-    `Trabaja en red con: ${R.alianzas.map((x) => x.nombre).join(', ')}.`,
-    `Dirección: ${R.direccion}. Sitio: ${R.sitio}`
-  ]));
+    L('### Historia', '### History') + '\n\n' + R.historia.map((x) => `- **${x.anio}**: ${x.texto}`).join('\n'),
+    L('### Servicios', '### Services') + '\n\n' + R.servicios.map((x) => `- **${x.t}**: ${x.d}`).join('\n'),
+    `${L('Modalidades', 'Ways of working')}: ${R.modalidades.join(', ')}.`,
+    `${L('Trabaja en red con', 'Works in a network with')}: ${R.alianzas.map((x) => x.nombre).join(', ')}.`,
+    `${L('Dirección', 'Address')}: ${R.direccion}. ${L('Sitio', 'Website')}: ${R.sitio}`
+  ], idioma));
 
   /* ---------- llms.txt ---------- */
-  const herramientas = new JSDOM(leer('herramientas/index.html')).window.document.querySelector('meta[name="description"]').content;
-  guardar('llms.txt', [
+  const herramientas = new JSDOM(leer(P.herramientas + 'index.html')).window.document.querySelector('meta[name="description"]').content;
+  guardar(P.inicio + 'llms.txt', [
     '# Manuel Leiva',
     '> ' + persona.description,
-    `En sus palabras: «${bio}»`,
-    'Temas: ' + persona.knowsAbout.join(', ') + '.',
-    `Contacto: ${C.redes.email}. Perfiles: ${persona.sameAs.join(', ')}`,
+    L(`En sus palabras: «${bio}»`, `In his words: “${bio}”`),
+    L('Temas: ', 'Topics: ') + persona.knowsAbout.join(', ') + '.',
+    `${L('Contacto', 'Contact')}: ${C.redes.email}. ${L('Perfiles', 'Profiles')}: ${persona.sameAs.join(', ')}`,
+    L(`English version: ${WEB}en/llms.txt`, `Versión en español: ${WEB}llms.txt`),
     '## Roles\n\n' + roles,
-    '## Páginas\n\n' + [
-      `- ${enlace('Sobre Manuel Leiva y Redjar', WEB + 'sobre-mi/index.md')}: recorrido, roles y la cooperativa donde trabaja`,
-      `- ${enlace('Charlas y conferencias', WEB + 'charlas/index.md')}: agenda y ${eventos.length} participaciones con fecha y lugar`,
-      `- ${enlace('Videos y entrevistas', WEB + 'videos/index.md')}: ${videos.length} apariciones en medios, con descripción`,
-      `- ${enlace('Blog y notas en medios', WEB + 'blog/index.md')}: artículos propios y notas publicadas en otros medios`,
-      `- ${enlace('Herramientas libres', WEB + 'herramientas/')}: ${herramientas}`
+    L('## Páginas', '## Pages') + '\n\n' + [
+      `- ${enlace(L('Sobre Manuel Leiva y Redjar', 'About Manuel Leiva and Redjar'), WEB + P.sobreMi + 'index.md')}: ${L('recorrido, roles y la cooperativa donde trabaja', 'background, roles and the cooperative where he works')}`,
+      `- ${enlace(L('Charlas y conferencias', 'Talks and conferences'), WEB + P.charlas + 'index.md')}: ${L(`agenda y ${eventos.length} participaciones con fecha y lugar`, `schedule and ${eventos.length} appearances with date and place`)}`,
+      `- ${enlace(L('Videos y entrevistas', 'Videos and interviews'), WEB + P.videos + 'index.md')}: ${videos.length} ${L('apariciones en medios, con descripción', 'media appearances in Spanish, with descriptions in English')}`,
+      `- ${enlace(L('Blog y notas en medios', 'Blog and press'), WEB + P.blog + 'index.md')}: ${L('artículos propios y notas publicadas en otros medios', 'own articles and pieces published in the media')}`,
+      `- ${enlace(L('Herramientas libres', 'Free and open tools'), WEB + P.herramientas)}: ${herramientas}`
     ].join('\n'),
-    '## Artículos propios\n\n' + propias.map(itemPropio).join('\n'),
-    '## Notas y entrevistas en medios\n\n' + externas.map(itemExterno).join('\n')
+    L('## Artículos propios', '## Own articles') + '\n\n' + propias.map(itemPropio).join('\n'),
+    L('## Notas y entrevistas en medios', '## Articles and interviews in the media (in Spanish)') + '\n\n' + externas.map(itemExterno).join('\n')
   ].join('\n\n') + '\n');
 
+}
+
+(async () => {
+  await generar('es');
+  await generar('en');
+
   /* ---------- Sitemap ---------- */
+  const hoy = new Date();
   const fecha = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
   guardar('sitemap.xml', leer('sitemap.xml').replace(/(<loc>)([^<]+)(<\/loc>\s*<lastmod>)[^<]+/g,
     (m, a, url, b) => cambiadas.includes(url) ? a + url + b + fecha : m));

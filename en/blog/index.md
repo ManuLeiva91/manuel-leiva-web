@@ -1,0 +1,21 @@
+# Manuel Leiva's blog
+
+> Text version of https://manuleiva.com/en/blog/
+
+## Own articles
+
+- [The power of technology and its impact on the community](https://manuleiva.com/en/blog/the-power-of-technology-and-its-impact-on-the-community.md) (Presentation · June 26, 2025). How cooperative technology can help cooperatives and mutuals have more impact on their communities: solidarity projects, FACTTIC data and the idea of cooperation among cooperatives.
+- [Potential and challenges of tech cooperatives](https://manuleiva.com/en/blog/potential-and-challenges-of-tech-cooperatives.md) (Study · June 2024). 3.7% turnover in FACTTIC cooperatives versus 21% in the IT sector (2023), tech cooperatives growing from 59 to 150 since 2021, and rates between 9% and 17% lower. With data from FACTTIC, CESSI and INAES.
+
+## Articles and interviews in the media (in Spanish)
+
+- [Manuel Leiva: “Cutting-edge technology can be made in Rosario”](https://rosario.corta.com/rosario/manuel-leiva-se-puede-hacer-tecnologia-vanguardia-rosario-n28310) (Interview · CORTA Rosario · December 17, 2026). Interview in CORTA Rosario: 60% of companies in Argentina's Central Region are already exploring artificial intelligence, but only 9% have adopted it. The opportunity to apply AI and automation to Argentine industry to create jobs.
+- [Experts highlight the progress of cooperatives in El Salvador](https://diarioelsalvador.com/dedinero/expertos-destacan-los-avances-del-cooperativismo-en-el-salvador/886197) (Article · Diario El Salvador · December 11, 2026). Diario El Salvador gathers voices from Spain, Argentina and the Dominican Republic at the Cooperatives of the Future International Congress. Manuel talks about generational renewal and young people who are owners from the start.
+- [“Cooperation beats competition”: Manuel Leiva's premise for building sovereignty through cooperatives](https://www.vertices.com.ar/d/contenidos/cooperar-es-mejor-que-competir-la-premisa-de-manuel-leiva-para-construir-soberania-de-1532/) (Interview · Revista Vértices · November 21, 2026). Interview in Revista Vértices: technological sovereignty, an Argentine artificial intelligence, value that stays in local communities and a look back at three years leading FACTTIC.
+- [Cooperatives, an ally climate action cannot ignore](https://www.lacapital.com.ar/fnga/el-cooperativismo-un-aliado-que-la-accion-climatica-no-puede-ignorar-n10278797.html) (Opinion · La Capital · FNGA · September 2, 2026). The UN recognized the cooperative model as a key partner of the 2030 Agenda. How cooperatives contribute to climate action, with the examples of TAU and Programa Espuma, in Rosario.
+- [Cooperatives can rebuild the Argentine economy](https://www.colsecornoticias.com.ar/entrevistas/wwwcolsecorcomarcooperativismo-tecnologico-manuel-leiva-economia-argentina-n13814) (Interview · COLSECOR Noticias · September 17, 2025). Interview in COLSECOR Noticias: cooperatives as a rapid-response tool, the demand for equal conditions for worker cooperatives and the need for an artificial intelligence of our own.
+- [Where there is a need, a cooperative is born](https://redaccionrosario.com/2025/07/07/donde-hay-una-necesidad-nace-una-cooperativa/) (Interview · Redacción Rosario · July 7, 2025). Interview ahead of the International Day of Cooperatives: why it is key to give visibility to the sector's contribution and for governments to design specific policies for a growing productive force.
+- [We can develop an Argentine AI](https://accion.coop/2026/09/24/pais/voces/podemos-desarrollar-una-ia-argentina/) (Revista Acción · September 24, 2026)
+- [The way out is together](https://elesla.com/2026/07/25/la-salida-es-asociativa/) (El Eslabón · July 25, 2026)
+- [Tech cooperatives: Argentina's potential to be a world power](https://www.lacapital.com.ar/la-capital/cooperativismo-tecnologico-el-potencial-argentino-ser-potencia-mundial-n10273022.html) (La Capital · August 4, 2026)
+- [The strength of the cooperative sector on display: international congress of cooperatives and mutuals takes place](https://elciudadanoweb.com/la-potencia-del-sector-asociativo-en-la-vidriera-se-celebra-congreso-internacional-de-cooperativas-y-mutuales/) (El Ciudadano · July 24, 2026)

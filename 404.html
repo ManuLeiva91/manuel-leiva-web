@@ -19,12 +19,33 @@
 <div class="corner" style="right:-170px;top:-170px"><i></i></div>
 <div class="wrap">
 <p class="kick">Error 404</p>
+<div id="es">
 <h1 class="d" style="font-size:clamp(3rem,9cqi,7rem);line-height:1"><span style="color:#E8452C">Esta página</span> no existe</h1>
 <p class="bio">Puede que el link esté mal escrito o que la página se haya movido. Volvé al inicio o mirá lo último que publiqué.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
 <a class="btn" href="/">Ir al inicio</a>
 <a class="btn gl" href="/blog/">Ver el blog</a>
 </div>
+</div>
+<div id="en" lang="en" hidden>
+<h1 class="d" style="font-size:clamp(3rem,9cqi,7rem);line-height:1"><span style="color:#E8452C">This page</span> doesn't exist</h1>
+<p class="bio">The link may be wrong or the page may have moved. Go back to the home page or see what I've published lately.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+<a class="btn" href="/en/">Go to the home page</a>
+<a class="btn gl" href="/en/blog/">See the blog</a>
+</div>
+</div>
+<script>
+/* En inglés si la dirección es de /en/, si la persona eligió inglés o si su navegador no está en español */
+(function () {
+  var g = null; try { g = localStorage.getItem('idioma'); } catch (e) {}
+  var l = (navigator.languages || [navigator.language || 'es']).map(function (x) { return String(x).slice(0, 2); }).filter(function (x) { return x === 'es' || x === 'en'; })[0];
+  if (/^\/en(\/|$)/.test(location.pathname) || (g ? g === 'en' : l !== 'es')) {
+    document.getElementById('es').hidden = true; document.getElementById('en').hidden = false;
+    document.documentElement.lang = 'en'; document.title = 'Page not found · Manuel Leiva';
+  }
+})();
+</script>
 </div>
 </section>
 </div>
